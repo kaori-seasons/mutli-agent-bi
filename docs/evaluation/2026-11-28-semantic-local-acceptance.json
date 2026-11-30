@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-11-28T11:12:54.968540+00:00",
+  "scope": "local_synthetic_engineering",
+  "local_gate": "passed",
+  "python": "3.12.13",
+  "tests": 286,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "failed_cases": [],
+  "measurements": {
+    "excel": {
+      "transport": "real_loopback_http_rs256_and_boto3",
+      "model": "local_response_fixture",
+      "candidate_only_until_human_review": true,
+      "raw_cells_sent": false,
+      "approved_domains_searchable": true,
+      "rollout_percent": 0
+    },
+    "mysql": {
+      "catalog_profile_relation_sql_calls": 12,
+      "tables": 2,
+      "model_calls": 1,
+      "orphan_count": 1,
+      "unsafe_relation_blocked": true,
+      "model": "local_response_fixture",
+      "rollout_percent": 0
+    }
+  },
+  "model_endpoint": "local_fixture_over_real_boto3_http",
+  "real_model_accuracy_gate": "not_evaluated",
+  "source_sha256": {
+    ".env_template": "cab7e0f7ddfe5e529f1b99c44cd988439858b7dd6f6957eadf7a094d2f1c342b",
+    "components/Ontology/ReviewDesk.tsx": "64e46014b4343630507c8845cbeaa780add32d54c9e0996364405e40273ebb83",
+    "components/Ontology/SemanticDiscovery.tsx": "5f0b1be243d60dd9a4e6571f9ba424f86ea9813e3b6ae6080b3626a5afdc3790",
+    "main.py": "ce4d3c0962101704549fb39754051c24dcc68acdcdad4204f67deb607175a649",
+    "ontology/planner/compiler.py": "2b8099fb8f23e9aacd484e84585241ed4b7008b6ba94a2f0369f3dbb0a926be3",
+    "ontology/registry.py": "c18f77a646d9a6fa1d1073a099fa8cb9736e41b5d9de264e0430877c294aae9b",
+    "ontology/semantic/__init__.py": "9e2f285acc22d2454f2db4321748ff2613645e465044e245cf7485bf344a7b54",
+    "ontology/semantic/compiler.py": "6c8f12b3ea252e28f0137f1237fd67d32f7c597176656fccb70b05d81b562087",
+    "ontology/semantic/excel.py": "c3548bbb7ebb4eec88700da6355bc23f1e35ec7de4e7b429df6908c985199883",
+    "ontology/semantic/model.py": "223b89fcc8f5ed3e7b1094d6d59f23f275a0a697900d812ba228466d3ce028be",
+    "ontology/semantic/workflow.py": "2002fcf329c848dae6fef87575334b2d1ffbf52b956238d386098e0d41c75eb3",
+    "ontology/v2.py": "7a60c3f45537c4b44ebb2f6cc4910b8b0c0d9288c7f8c8b9ad31a6e0b384b4d8",
+    "pages/ontology-discover.tsx": "78f73af3e5c367bc483e889944ff2652f002cd6709c0a69b3593a1fc4b5ab43c",
+    "server/ontology_api.py": "e08b490650afba9c7e2a32a38842b13029e738eb8ec52a6755a662a5dcd2b7f4",
+    "server/semantic_api.py": "46eabe272a5a500e8b84675001e6478819bba82dae824ea2118d77fd4a9416f6",
+    "utils/server/ontologyProxy.ts": "2d8af6fa0867c4df9821126be882b369926cfda1960f6b0a70b6d6ab039c3ccd"
+  },
+  "online_rollout_percent": 0,
+  "business_gate": "not_evaluated",
+  "limitations": [
+    "Model responses are explicit fixtures, not evidence of real LLM domain accuracy.",
+    "Local MySQL and RS256/JWKS fixtures; not live Cognito or production data.",
+    "Real model smoke is a separate opt-in report; one synthetic call cannot establish business accuracy."
+  ]
+}

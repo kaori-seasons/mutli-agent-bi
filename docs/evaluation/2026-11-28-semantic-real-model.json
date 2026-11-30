@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-11-28T11:06:57.900348+00:00",
+  "scope": "real_model_synthetic_excel_only",
+  "real_model_attempted": true,
+  "state": "failed",
+  "error_code": "SEMANTIC_MODEL_FAILED",
+  "provider": "native_bedrock_claude_messages",
+  "model_evidence": null,
+  "candidate_counts": {},
+  "claims": null,
+  "relation_evidence": null,
+  "candidate_only": false,
+  "active_release": null,
+  "rollout_percent": 0,
+  "limitations": [
+    "One synthetic workbook; not business semantic accuracy acceptance.",
+    "No real business rows, databases or Cognito contacted.",
+    "Raw spreadsheet cells excluded from model request."
+  ],
+  "diagnosis": {
+    "error_type": "NoCredentialsError",
+    "model_response_received": false,
+    "note": "Separate sanitized diagnostic after the failed attempt; no credential values retained."
+  }
+}

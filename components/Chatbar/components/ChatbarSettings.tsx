@@ -1,5 +1,6 @@
 import { IconFileExport, IconSettings } from '@tabler/icons-react';
 import { useContext, useState } from 'react';
+import Link from 'next/link';
 
 import { useTranslation } from 'next-i18next';
 
@@ -31,6 +32,7 @@ export const ChatbarSettings = () => {
 
   return (
     <div className="flex flex-col items-center space-y-1 border-t border-white/20 pt-1 text-sm">
+      <Link href="/ontology-discover" className="w-full rounded-md px-3 py-3 hover:bg-[#343541] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">本体发现与分域 · 管理员</Link>
       {conversations.length > 0 ? (
         <ClearConversations onClearConversations={handleClearConversations} />
       ) : null}

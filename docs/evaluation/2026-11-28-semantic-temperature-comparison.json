@@ -1,0 +1,359 @@
+{
+  "recorded_at": "2026-11-28T13:14:00.685037+00:00",
+  "scope": "real_model_temperature_comparison_synthetic",
+  "provider": "openai_compatible",
+  "configured_model_id": "MiniCPM5-2B",
+  "served_models": [
+    "MiniCPM5-2B-0822"
+  ],
+  "prompt_version": "business-domain-discovery/2",
+  "endpoint_host": "api.modelbest.cn",
+  "fixture": "tests/semantic_fixtures.py: eight synthetic retail tables; the reference grouping is one defensible answer, not the only one",
+  "question": "Does a sampling temperature above 0 help this thinking model complete more runs or partition better?",
+  "reading": [
+    "Completion and grouping were measured twice: before and after the server learned to bound over-produced lists and drop optional candidates that break the contract.",
+    "The two code states are not comparable with each other; compare temperatures only within the same state.",
+    "Excel-only groups are pooled. Runs that ended with the output budget exhausted are counted separately at every temperature, across both states."
+  ],
+  "before_bounding": {
+    "excel_only": {
+      "temperature_0": {
+        "runs": 46,
+        "complete": 24,
+        "failure_codes": {
+          "SEMANTIC_VALIDATION_FAILED": 14,
+          "SEMANTIC_MODEL_FAILED": 7,
+          "SEMANTIC_MODEL_TRUNCATED": 1
+        },
+        "failures": {
+          "模型候选字段不符合契约": 4,
+          "模型候选数量超限": 10,
+          "SEMANTIC_MODEL_FAILED": 7,
+          "SEMANTIC_MODEL_TRUNCATED": 1
+        },
+        "partition_matches_reference": 11,
+        "mean_pairwise_precision": 0.858,
+        "mean_pairwise_recall": 0.903,
+        "relations_proposed": 96,
+        "wrongly_together": 8,
+        "seconds_mean": 30.763,
+        "seconds_max": 55.2
+      },
+      "temperature_0_3": {
+        "runs": 12,
+        "complete": 6,
+        "failure_codes": {
+          "SEMANTIC_VALIDATION_FAILED": 6
+        },
+        "failures": {
+          "模型候选数量超限": 5,
+          "模型遗漏了表的主域划分": 1
+        },
+        "partition_matches_reference": 0,
+        "mean_pairwise_precision": 0.744,
+        "mean_pairwise_recall": 0.778,
+        "relations_proposed": 24,
+        "wrongly_together": 4,
+        "seconds_mean": 27.192,
+        "seconds_max": 33.2
+      },
+      "temperature_0_6": {
+        "runs": 12,
+        "complete": 11,
+        "failure_codes": {
+          "SEMANTIC_VALIDATION_FAILED": 1
+        },
+        "failures": {
+          "模型候选字段不符合契约": 1
+        },
+        "partition_matches_reference": 5,
+        "mean_pairwise_precision": 0.75,
+        "mean_pairwise_recall": 0.818,
+        "relations_proposed": 41,
+        "wrongly_together": 5,
+        "seconds_mean": 29.508,
+        "seconds_max": 46.5
+      }
+    },
+    "all_modes_temperature_0": {
+      "runs": 27,
+      "complete": 20,
+      "failure_codes": {
+        "SEMANTIC_VALIDATION_FAILED": 6,
+        "SEMANTIC_MODEL_FAILED": 1
+      },
+      "failures": {
+        "模型候选字段不符合契约": 4,
+        "模型候选数量超限": 2,
+        "SEMANTIC_MODEL_FAILED": 1
+      },
+      "partition_matches_reference": 11,
+      "mean_pairwise_precision": 0.85,
+      "mean_pairwise_recall": 0.933,
+      "relations_proposed": 78,
+      "wrongly_together": 7,
+      "seconds_mean": 28.97,
+      "seconds_max": 54.6
+    }
+  },
+  "final_code": {
+    "excel_only": {
+      "temperature_0": {
+        "runs": 18,
+        "complete": 16,
+        "failure_codes": {
+          "SEMANTIC_VALIDATION_FAILED": 2
+        },
+        "failures": {
+          "每张表必须有且只有一个主域": 2
+        },
+        "partition_matches_reference": 11,
+        "mean_pairwise_precision": 0.887,
+        "mean_pairwise_recall": 0.896,
+        "relations_proposed": 64,
+        "wrongly_together": 3,
+        "seconds_mean": 25.9,
+        "seconds_max": 36.0
+      },
+      "temperature_0_6": {
+        "runs": 12,
+        "complete": 9,
+        "failure_codes": {
+          "SEMANTIC_VALIDATION_FAILED": 1,
+          "SEMANTIC_MODEL_TRUNCATED": 1,
+          "SEMANTIC_MODEL_FAILED": 1
+        },
+        "failures": {
+          "模型候选字段不符合契约": 1,
+          "SEMANTIC_MODEL_TRUNCATED": 1,
+          "SEMANTIC_MODEL_FAILED": 1
+        },
+        "partition_matches_reference": 1,
+        "mean_pairwise_precision": 0.575,
+        "mean_pairwise_recall": 0.889,
+        "relations_proposed": 32,
+        "wrongly_together": 8,
+        "seconds_mean": 29.592,
+        "seconds_max": 49.9
+      }
+    },
+    "all_modes_temperature_0": {
+      "groups": [
+        {
+          "input_kind": "excel",
+          "business_context": "",
+          "summary": {
+            "runs": 12,
+            "complete": 11,
+            "failed": 1,
+            "failure_codes": {
+              "SEMANTIC_VALIDATION_FAILED": 1
+            },
+            "failure_reasons": {
+              "每张表必须有且只有一个主域: no field-level difference found": 1
+            },
+            "partition_matches_reference": 6,
+            "mean_pairwise_precision": 0.836,
+            "mean_pairwise_recall": 0.849,
+            "cluster_counts": {
+              "6 domains": 2,
+              "5 domains": 6,
+              "4 domains": 3
+            },
+            "distinct_partitions": 4,
+            "relations": {
+              "proposed": 44,
+              "by_reference": {
+                "matches_reference": 37,
+                "not_in_reference": 1,
+                "reversed_direction": 6
+              },
+              "by_evidence": {
+                "workbook_fail": 18,
+                "workbook_pass": 26
+              }
+            },
+            "concepts_per_run": 8,
+            "metrics_per_run": 8,
+            "runs_cut_by_limits": 3,
+            "cut_items": {
+              "relations": 6
+            },
+            "seconds": {
+              "mean": 28.3,
+              "max": 36.0
+            },
+            "completion_tokens": {
+              "mean": 4574.909,
+              "max": 5627
+            }
+          }
+        },
+        {
+          "input_kind": "excel",
+          "business_context": "这是一家户外用品零售企业的数据。请区分交易、客户、商品、库存仓储、采购供应等业务域。",
+          "summary": {
+            "runs": 6,
+            "complete": 5,
+            "failed": 1,
+            "failure_codes": {
+              "SEMANTIC_VALIDATION_FAILED": 1
+            },
+            "failure_reasons": {
+              "每张表必须有且只有一个主域: no field-level difference found": 1
+            },
+            "partition_matches_reference": 5,
+            "mean_pairwise_precision": 1.0,
+            "mean_pairwise_recall": 1.0,
+            "cluster_counts": {
+              "5 domains": 5
+            },
+            "distinct_partitions": 1,
+            "relations": {
+              "proposed": 20,
+              "by_reference": {
+                "matches_reference": 16,
+                "reversed_direction": 4
+              },
+              "by_evidence": {
+                "workbook_fail": 9,
+                "workbook_pass": 11
+              }
+            },
+            "concepts_per_run": 8,
+            "metrics_per_run": 8,
+            "runs_cut_by_limits": 5,
+            "cut_items": {
+              "relations": 11
+            },
+            "seconds": {
+              "mean": 21.1,
+              "max": 24.5
+            },
+            "completion_tokens": {
+              "mean": 3580.8,
+              "max": 3683
+            }
+          }
+        },
+        {
+          "input_kind": "mysql",
+          "business_context": "",
+          "summary": {
+            "runs": 8,
+            "complete": 7,
+            "failed": 1,
+            "failure_codes": {
+              "SEMANTIC_VALIDATION_FAILED": 1
+            },
+            "failure_reasons": {
+              "每张表必须有且只有一个主域: no field-level difference found": 1
+            },
+            "partition_matches_reference": 1,
+            "mean_pairwise_precision": 1.0,
+            "mean_pairwise_recall": 0.428,
+            "cluster_counts": {
+              "7 domains": 6,
+              "5 domains": 1
+            },
+            "distinct_partitions": 2,
+            "relations": {
+              "proposed": 20,
+              "by_reference": {
+                "matches_reference": 20
+              },
+              "by_evidence": {
+                "sampled_pass": 18,
+                "sampled_fail": 2
+              }
+            },
+            "concepts_per_run": 8,
+            "metrics_per_run": 8,
+            "runs_cut_by_limits": 0,
+            "cut_items": {},
+            "seconds": {
+              "mean": 24.75,
+              "max": 29.2
+            },
+            "completion_tokens": {
+              "mean": 3549.143,
+              "max": 3726
+            }
+          }
+        },
+        {
+          "input_kind": "mysql",
+          "business_context": "这是一家户外用品零售企业的数据。请区分交易、客户、商品、库存仓储、采购供应等业务域。",
+          "summary": {
+            "runs": 4,
+            "complete": 3,
+            "failed": 1,
+            "failure_codes": {
+              "SEMANTIC_VALIDATION_FAILED": 1
+            },
+            "failure_reasons": {
+              "每张表至少需要一个有依据的概念候选: no field-level difference found": 1
+            },
+            "partition_matches_reference": 3,
+            "mean_pairwise_precision": 1.0,
+            "mean_pairwise_recall": 1.0,
+            "cluster_counts": {
+              "5 domains": 3
+            },
+            "distinct_partitions": 1,
+            "relations": {
+              "proposed": 12,
+              "by_reference": {
+                "matches_reference": 12
+              },
+              "by_evidence": {
+                "sampled_pass": 10,
+                "sampled_fail": 2
+              }
+            },
+            "concepts_per_run": 8,
+            "metrics_per_run": 10,
+            "runs_cut_by_limits": 1,
+            "cut_items": {
+              "relations": 3
+            },
+            "seconds": {
+              "mean": 25.7,
+              "max": 31.9
+            },
+            "completion_tokens": {
+              "mean": 3637,
+              "max": 3916
+            }
+          }
+        }
+      ]
+    }
+  },
+  "output_budget_exhausted": {
+    "temperature_0": {
+      "runs": 87,
+      "ran_out_of_output_budget": 9
+    },
+    "temperature_0_3": {
+      "runs": 12,
+      "ran_out_of_output_budget": 0
+    },
+    "temperature_0_6": {
+      "runs": 24,
+      "ran_out_of_output_budget": 2
+    }
+  },
+  "conclusion": {
+    "default": "Keep the default at 0. With business context the model reproduced the reference grouping in 8 of 8 completed runs at temperature 0.",
+    "temperature_0_6": "In the final comparison 0.6 completed fewer runs (9 of 12 against 11 of 12) and grouped more coarsely and less consistently: 1 of 9 completed runs matched the reference against 6 of 11.",
+    "loops": "Running out of output budget happened at 0 and at 0.6 alike, with large swings between batches at 0; the samples are too small to call it a temperature effect. The setting stays available for other thinking models."
+  },
+  "limitations": [
+    "Synthetic data with obvious table and header names; says nothing about real business schemas.",
+    "A few runs per mode at temperature 0; thinking models are not deterministic across identical requests.",
+    "Pairwise agreement measures the grouping only, not domain names, definitions or concept quality.",
+    "Fixture responses in the automated tests are separate evidence and are not counted here.",
+    "A few dozen runs per arm; the endpoint is not deterministic across identical requests."
+  ]
+}

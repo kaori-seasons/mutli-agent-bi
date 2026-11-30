@@ -1,16 +1,6 @@
 # mutli-agent-bi
 
-> P1 已落地：Registry v2、双人审核、不可变发布、CAS 回滚及已发布模板查询。默认保持 P0 路径；启用方式和验证证据见 [P1 实施记录](docs/implementation/2026-11-25-p1-registry-and-query-integration.md)。
-
-> P2 已落地：MySQL 白名单元数据与聚合画像、复合键关系证据、自动候选编译和 `/ontology-review` 审核台。采集默认关闭，自动结果不进入发布区；人工移交后仍须独立审核与显式发布。配置、限制、测试和回退步骤见 [P2 实施记录](docs/implementation/2026-11-27-p2-candidate-discovery-and-review.md)。
-
-> P3 工程链路已落地：已批准 MetricContract → 结构化计划 → 确定性指标 SQL → P0 网关 → 私有执行证据。支持受控单源聚合、明确多对一连接、强制政策、幂等执行和政策变更后的结果/下载失效；默认放量比例为 0。API、合成评测、业务验收边界和回退步骤见 [P3 实施记录](docs/implementation/2026-11-28-p3-controlled-planning-and-metrics.md)。
-
-> P3 [本地生产工程验收](docs/implementation/2026-11-28-p3-local-production-acceptance.md)通过：255 项测试，覆盖签名 HTTP、真实 MySQL、10 客户端负载与恢复演练。灰度仍为 0；本地目录拒答对照不替代 E1 模型质量对照或真实业务放量验收。
-
-> P4 工程链路已落地：漂移/质量扫描、有 owner 的问题处置与复验解隔离、共享预算的按需总量核验、只提供分析工具的 MCP stdio 适配。当前 300 项回归通过；治理与协作默认关闭，P3 灰度保持 0。E4 的合成证据与未完成的真实业务门槛见 [P4 实施记录](docs/implementation/2026-11-28-p4-governance-and-controlled-collaboration.md)。
-
-> 2026-11-25：已接入 P0 身份认证、受控 SQL 执行与审核式多库聚合。升级配置、测试证据和生产边界见 [P0 实施记录](docs/implementation/2026-11-25-p0-security-and-federation.md)。首次升级必须配置 `AUTH_SOURCE_GRANTS`；默认不授予查询权限。
+> 原始目标补齐：新增 `/ontology-discover`，已配置 MySQL / 普通 XLSX → LLM（原生 Bedrock，或 OpenAI 兼容接口）→ 业务本体与主域候选 → 人工改域 → 独立审核。机器结果不自动发布，灰度仍为 0。本地回归 356 项通过。真实模型（MiniCPM5-2B，OpenAI 兼容）已在合成数据上完成 30 次推断：26 次形成候选，带业务背景时完成的 8 次全部与参照分组一致，模型配错的 11 条关系全部被数据证据拦下。真实业务库表的域划分质量、原生 Bedrock 路径仍未验收。配置、使用与证据见 [自动语义发现实施记录](docs/implementation/2026-11-28-semantic-discovery-and-domain-inference.md)。
 
 基于多Agent构建的chatbi
 能够帮助企业快速构建自己的会话式BI工具，帮助分析数据而无需复杂的人工。一般情况构建生成式BI，要提高BI响应的准确性，需要对数据提供尽可能详尽的描述，帮助大模型理解数据的业务含义。

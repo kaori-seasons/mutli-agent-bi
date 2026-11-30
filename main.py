@@ -21,6 +21,8 @@ def create_app(query_service=None, verifier=None):
     app.register_blueprint(planner_blueprint)
     from server.governance_api import blueprint as governance_blueprint
     app.register_blueprint(governance_blueprint)
+    from server.semantic_api import blueprint as semantic_blueprint
+    app.register_blueprint(semantic_blueprint)
     initialized = False
     lock = threading.Lock()
 
@@ -71,20 +73,23 @@ def create_app(query_service=None, verifier=None):
         from server import conf
         from server.auth import identity_configuration, source_grants
         identity_configuration()
-        conf._load_db_conf()
+        from server.ontology_api import sources
+        from ontology.semantic.workflow import source_config
+        sources()
+        _, file_sources = source_config()
         grants = source_grants()
         granted = {source for sources in grants.values() for source in sources}
-        if not granted or not granted <= set(conf.mysql_info):
+        if not granted or not granted <= set(conf.mysql_info) | file_sources:
             raise ServiceError("NOT_READY", "数据源授权为空或引用了不存在的数据源", 503)
         from ontology.governance.runtime import enabled_sources
         governed = enabled_sources()
-        if not governed <= granted:
+        if not governed <= granted & set(conf.mysql_info):
             raise ServiceError('NOT_READY', '治理源必须具有有效数据源授权', 503)
         conf.load_sql_templates(publish=False)
         from ontology.runtime import query_sources, namespace
         enabled = query_sources()
         if enabled:
-            if not enabled <= granted:
+            if not enabled <= granted & set(conf.mysql_info):
                 raise ServiceError("NOT_READY", "本体灰度源必须具有有效数据源授权", 503)
             from ontology.registry import Registry
             from server.auth import Principal
@@ -92,7 +97,7 @@ def create_app(query_service=None, verifier=None):
         from ontology.planner.runtime import configuration as planner_configuration
         planner_sources, planner_percent = planner_configuration()
         if planner_sources and planner_percent:
-            if not planner_sources <= granted:
+            if not planner_sources <= granted & set(conf.mysql_info):
                 raise ServiceError('NOT_READY', '规划灰度源必须具有有效源授权', 503)
             from ontology.registry import Registry
             from server.auth import Principal

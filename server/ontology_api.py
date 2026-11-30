@@ -30,6 +30,11 @@ def admin():
 
 
 def sources():
+    import os
+    from ontology.semantic.workflow import source_config
+    _, files = source_config()
+    if files and not conf.mysql_info and not os.getenv('MYSQL_HOST'):
+        return {}  # Excel-only ontology authoring does not imply an executable database source.
     conf._load_db_conf()
     return conf.mysql_info
 
@@ -88,6 +93,8 @@ def review(identity):
     if data['decision'] == 'approved':
         from ontology.discovery.workflow import check_current_review
         check_current_review(Registry(), identity, g.principal, sources())
+        from ontology.semantic.workflow import check_current_review as check_semantic
+        check_semantic(Registry(), identity, g.principal, sources())
     return Registry().review(identity, g.principal, data['expected_digest'], data['decision'], data['reason'])
 
 

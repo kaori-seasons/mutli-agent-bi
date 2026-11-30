@@ -11,5 +11,6 @@ COPY ./server/. /app/server
 COPY ./ontology/. /app/ontology
 ENV ONTOLOGY_STORE_PATH=/app/var/ontology
 ENV ONTOLOGY_REGISTRY_PATH=/app/var/registry/registry.sqlite3
+ENV NGINX_MAX_UPLOAD=8m
 
 COPY ./main.py /app

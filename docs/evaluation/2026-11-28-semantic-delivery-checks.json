@@ -1,0 +1,52 @@
+{
+  "scope": "local_build_and_ui_checks",
+  "docker_image": "bi-semantic-server:latest",
+  "docker_image_id": "sha256:2c100e39118e04e4e8fe3502c369ba188a1d1404d38727db6c60186f672a9117",
+  "docker_http": [
+    {
+      "case": "health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "case": "semantic_auth",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "case": "xlsx_envelope_3MiB",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "case": "oversized_body",
+      "status": 413,
+      "expected": 413
+    }
+  ],
+  "next_production_build": "passed",
+  "typescript": "passed",
+  "python_dependency_check": "34 compatible packages",
+  "frontend_tests": {
+    "passed": 51,
+    "failed": 0
+  },
+  "browser_ui": {
+    "environment": "isolated real React component with synthetic API fixture",
+    "desktop_width": 1440,
+    "mobile_width": 390,
+    "mobile_content_width": 390,
+    "domain_edit": "passed",
+    "reassignment": "passed",
+    "handoff": "passed",
+    "auto_publish": false,
+    "real_cognito_login": false
+  },
+  "rollout_percent": 0,
+  "source_sha256": {
+    "DockerfileServer": "ad936dd96a66cb402d89e893793ffb4f5ab5e0c21d0674bcf72630d10475fb58",
+    "components/Ontology/SemanticDiscovery.tsx": "5f0b1be243d60dd9a4e6571f9ba424f86ea9813e3b6ae6080b3626a5afdc3790",
+    "components/Chatbar/components/ChatbarSettings.tsx": "35afcf854d875ec0256ae289c3fa52026048856022c2662b53f31030c85aa7a7",
+    "pages/ontology-discover.tsx": "78f73af3e5c367bc483e889944ff2652f002cd6709c0a69b3593a1fc4b5ab43c"
+  }
+}

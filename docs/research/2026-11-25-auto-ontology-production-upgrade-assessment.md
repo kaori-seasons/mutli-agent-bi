@@ -883,3 +883,8 @@ f48fb2e01f64f7c9ffd8f5e16047d60114ce342ca63cf6f4f5398aeb3e95d295  ontology/servi
 [L7]: ../../pages/api/chat.ts
 [L8]: ../../ontology/shadow.py
 [L9]: ../../tests/test_ontology.py
+
+
+## 2026-11-28 原始业务目标补齐记录
+
+P0–P4 的安全、注册、采集、执行和治理基础上，新增数据库 / Excel 经真实 LLM 适配器自动提出业务本体和数据域的入口。实现与本地 337 项验收、人工审核边界、模型凭据缺失导致的真实模型验收阻塞，详见 [自动语义发现实施记录](../implementation/2026-11-28-semantic-discovery-and-domain-inference.md)。新功能不等于 E1 或业务放量验收，灰度继续为 0。

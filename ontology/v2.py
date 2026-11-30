@@ -8,6 +8,8 @@ from server.errors import ServiceError
 
 KINDS = {
     'DataSource': {'engine', 'database', 'credential_ref'},
+    'DataDomain': {'definition', 'parent_id'},
+    'DomainMembership': {'domain_id', 'target_ids'},
     'BusinessConcept': {'definition'},
     'Dataset': {'physical_name', 'primary_key'},
     'Field': {'dataset_id', 'physical_name', 'dtype', 'primary_key'},
@@ -83,10 +85,15 @@ def _validate(document):
         if entity['availability'] == 'executable' and kind != 'QueryTemplate':
             raise invalid('P1 仅批准模板可直接执行；指标/关系仍为参考契约')
         if kind == 'DataSource':
-            if a['engine'] != 'mysql' or not check_string(a['database'], maximum=128) or not check_string(a['credential_ref']):
+            if a['engine'] not in ('mysql', 'excel') or not check_string(a['database'], maximum=128) or not check_string(a['credential_ref']):
                 raise invalid()
             if len(entity['source_ids']) != 1 or a['credential_ref'] != 'source:' + entity['source_ids'][0]:
                 raise invalid('凭据只允许引用已配置 source_id')
+        elif kind == 'DataDomain':
+            if not check_string(a['definition']) or (a['parent_id'] is not None and not check_string(a['parent_id'], maximum=160)):
+                raise invalid('业务域需要定义和明确的父域引用')
+        elif kind == 'DomainMembership':
+            if not check_string(a['domain_id']) or not strings(a['target_ids'], nonempty=True): raise invalid('域归属无效')
         elif kind == 'Dataset':
             if not check_string(a['physical_name']) or not strings(a['primary_key']):
                 raise invalid()
@@ -137,7 +144,14 @@ def _validate(document):
         for identity in e['dependencies']:
             ref(e, identity)
         a, required = e['attributes'], set()
-        if e['kind'] == 'Dataset':
+        if e['kind'] == 'DataDomain':
+            if a['parent_id'] is not None:
+                ref(e, a['parent_id'], 'DataDomain'); required.add(a['parent_id'])
+        elif e['kind'] == 'DomainMembership':
+            ref(e, a['domain_id'], 'DataDomain'); required.add(a['domain_id'])
+            for key in a['target_ids']:
+                ref(e, key, 'Dataset'); required.add(key)
+        elif e['kind'] == 'Dataset':
             for key in a['primary_key']:
                 col = ref(e, key, 'Field')
                 if col['attributes']['dataset_id'] != e['id']:

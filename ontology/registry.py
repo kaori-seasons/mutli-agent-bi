@@ -63,7 +63,7 @@ def validate_executable(document, infos):
             if source not in infos:
                 raise invalid('模板引用未配置的数据源')
             bindings = [s for s in sources if s['source_ids'] == [source]]
-            if (len(bindings) != 1 or bindings[0]['attributes']['database'] != infos[source]['db']
+            if (len(bindings) != 1 or bindings[0]['attributes']['engine'] != 'mysql' or bindings[0]['attributes']['database'] != infos[source]['db']
                     or bindings[0]['attributes']['credential_ref'] != 'source:' + source):
                 fail('STALE_BINDING', '发布中的数据源绑定与当前配置不一致', 422)
             tree = parse_read(prepared.sql, infos[source]['db'], allow_parameters=bool(prepared.parameters))
@@ -149,6 +149,12 @@ class Registry:
                 id TEXT PRIMARY KEY, namespace TEXT, actor TEXT, idempotency_key TEXT, request_digest TEXT,
                 source_id TEXT, release_id TEXT, state TEXT, payload TEXT, digest TEXT, created REAL, expires REAL,
                 lease_until REAL, UNIQUE(namespace,actor,idempotency_key));
+            CREATE TABLE IF NOT EXISTS semantic_runs (
+                id TEXT PRIMARY KEY, namespace TEXT, source_id TEXT, actor TEXT, idempotency_key TEXT,
+                request_digest TEXT, state TEXT, payload TEXT, digest TEXT, error_code TEXT,
+                created REAL, expires REAL, lease_until REAL, UNIQUE(namespace,actor,idempotency_key));
+            CREATE TABLE IF NOT EXISTS semantic_review_links (
+                changeset_id TEXT PRIMARY KEY, run_id TEXT, digest TEXT);
             ''')
             if db.execute('SELECT version FROM metadata').fetchone()[0] != 2:
                 fail('REGISTRY_CONFIGURATION', '注册仓库格式不兼容', 503)
@@ -206,7 +212,7 @@ class Registry:
         validate(document)
         return document, index
 
-    def propose(self, document, principal, expected_active, expected_generation, infos, *, discovery_link=None):
+    def propose(self, document, principal, expected_active, expected_generation, infos, *, discovery_link=None, semantic_link=None):
         authorized(principal, [], admin=True)
         document = copy.deepcopy(validate(document))
         validate_executable(document, infos)
@@ -244,6 +250,9 @@ class Registry:
             if discovery_link is not None:
                 from .discovery.workflow import attach_review
                 attach_review(db, identity, discovery_link, principal)
+            if semantic_link is not None:
+                from .semantic.workflow import attach_review
+                attach_review(db, identity, semantic_link, principal)
             self.audit_in(db, namespace, principal.subject, 'proposed', identity, {'digest': hashed, 'diff': diff})
         return self.changeset(identity, principal)
 
@@ -275,6 +284,8 @@ class Registry:
             if decision == 'approved':
                 from .discovery.workflow import check_review_link
                 check_review_link(db, identity)
+                from .semantic.workflow import check_link
+                check_link(db, identity)
             if row['author'] == principal.subject:
                 fail('REVIEW_SEPARATION_REQUIRED', '提交者不能审核自己的变更', 403)
             if row['digest'] != expected_digest or row['status'] != 'validated':
@@ -289,6 +300,8 @@ class Registry:
     def publish(self, identity, principal, expected_digest, infos):
         from .discovery.workflow import check_current_review
         check_current_review(self, identity, principal, infos)
+        from .semantic.workflow import check_current_review as check_semantic
+        check_semantic(self, identity, principal, infos)
         with self.connection(write=True) as db:
             row = self.change_in(db, identity, principal)
             if row['digest'] != expected_digest:
@@ -299,6 +312,8 @@ class Registry:
                 return {'release_id': existing['id'], 'active': self.active_in(db, row['namespace']), 'idempotent': True}
             from .discovery.workflow import check_review_link
             check_review_link(db, identity)
+            from .semantic.workflow import check_link
+            check_link(db, identity)
             review = db.execute('SELECT * FROM reviews WHERE changeset_id=?', (identity,)).fetchone()
             if row['status'] != 'approved' or not review or review['digest'] != row['digest'] or review['decision'] != 'approved':
                 fail('REVIEW_REQUIRED', '只有摘要匹配且审核通过的变更可以发布')

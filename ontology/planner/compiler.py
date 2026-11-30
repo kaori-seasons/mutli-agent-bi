@@ -81,6 +81,10 @@ def measure(metric, fields, dataset_id, column):
 
 
 def catalog_for(entities, info, budget):
+    for e in entities.values():
+        a = e['attributes']
+        if e['kind'] == 'DataSource' and (a['engine'] != 'mysql' or a['database'] != info['db'] or e['source_ids'] != [info['source_id']]):
+            fail('STALE_BINDING', '数据源与已发布绑定不一致', 422)
     tables = {}
     for e in entities.values():
         if e['kind'] == 'Dataset':
@@ -95,8 +99,6 @@ def catalog_for(entities, info, budget):
     physical = {t['name']: t for t in catalog['tables']}
     for e in entities.values():
         a = e['attributes']
-        if e['kind'] == 'DataSource' and (a['database'] != info['db'] or e['source_ids'] != [info['source_id']]):
-            fail('STALE_BINDING', '数据源与已发布绑定不一致', 422)
         if e['kind'] == 'Field':
             table = entities[a['dataset_id']]['attributes']['physical_name']
             actual = next(c for c in physical[table]['columns'] if c['name'] == a['physical_name'])

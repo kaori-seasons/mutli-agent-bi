@@ -1,0 +1,5111 @@
+{
+  "recorded_at": "2026-11-28T13:14:00.685037+00:00",
+  "scope": "real_model_synthetic_domain_inference",
+  "provider": "openai_compatible",
+  "configured_model_id": "MiniCPM5-2B",
+  "prompt_version": "business-domain-discovery/2",
+  "temperature": 0.0,
+  "endpoint_host": "api.modelbest.cn",
+  "python": "3.12.13",
+  "fixture": "tests/semantic_fixtures.py: eight synthetic retail tables; the reference grouping is one defensible answer, not the only one",
+  "reference_partition": {
+    "交易域": [
+      "销售订单",
+      "订单明细"
+    ],
+    "客户域": [
+      "客户档案"
+    ],
+    "商品域": [
+      "商品主数据"
+    ],
+    "库存仓储域": [
+      "库存流水",
+      "仓库信息"
+    ],
+    "采购供应域": [
+      "供应商档案",
+      "采购订单"
+    ]
+  },
+  "reference_relations": [
+    "inventory_moves.product_id -> products.product_id",
+    "inventory_moves.warehouse_id -> warehouses.warehouse_id",
+    "order_items.order_no -> sales_orders.order_no",
+    "order_items.product_id -> products.product_id",
+    "purchase_orders.product_id -> products.product_id",
+    "purchase_orders.supplier_id -> suppliers.supplier_id",
+    "sales_orders.customer_id -> customers.customer_id"
+  ],
+  "planned": {
+    "excel": 12,
+    "excel+context": 6,
+    "mysql": 8,
+    "mysql+context": 4
+  },
+  "groups": [
+    {
+      "input_kind": "excel",
+      "business_context": "",
+      "summary": {
+        "runs": 12,
+        "complete": 11,
+        "failed": 1,
+        "failure_codes": {
+          "SEMANTIC_VALIDATION_FAILED": 1
+        },
+        "failure_reasons": {
+          "每张表必须有且只有一个主域: no field-level difference found": 1
+        },
+        "partition_matches_reference": 6,
+        "mean_pairwise_precision": 0.836,
+        "mean_pairwise_recall": 0.849,
+        "cluster_counts": {
+          "6 domains": 2,
+          "5 domains": 6,
+          "4 domains": 3
+        },
+        "distinct_partitions": 4,
+        "relations": {
+          "proposed": 44,
+          "by_reference": {
+            "matches_reference": 37,
+            "not_in_reference": 1,
+            "reversed_direction": 6
+          },
+          "by_evidence": {
+            "workbook_fail": 18,
+            "workbook_pass": 26
+          }
+        },
+        "concepts_per_run": 8,
+        "metrics_per_run": 8,
+        "runs_cut_by_limits": 3,
+        "cut_items": {
+          "relations": 6
+        },
+        "seconds": {
+          "mean": 28.3,
+          "max": 36.0
+        },
+        "completion_tokens": {
+          "mean": 4574.909,
+          "max": 5627
+        }
+      },
+      "runs": [
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 27.7,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 27630.82,
+            "input_sha256": "5fefa5205dfe1687d1eeb94befc87d85c8efa890320a255b53004d423f3e36c8",
+            "input_tokens": 3760,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "655e6b814138e97bb153c72cc22ca9e4baa5573c71df705009df5b78bfd6b03a",
+            "output_tokens": 4242,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 1873,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "仓库域",
+              "parent_key": null,
+              "tables": [
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supplier",
+              "name": "供应商域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "销售订单与客户档案的客户编号是否完全一一对应",
+            "订单明细与销售订单的订单编号是否完全一一对应",
+            "库存流水与商品主数据的商品编号是否完全一一对应",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 2,
+              "wrongly_together": 0,
+              "wrongly_apart": 1
+            },
+            "precision": 1.0,
+            "recall": 0.667,
+            "matches_reference": false,
+            "domains": [
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水"
+                ]
+              },
+              {
+                "name": "仓库域",
+                "tables": [
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "供应商域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水"
+              ],
+              [
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "sales_orders.customer_id",
+              "right": "order_items.order_no",
+              "reference": "not_in_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 120
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 36.0,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 35912.492,
+            "input_sha256": "5fefa5205dfe1687d1eeb94befc87d85c8efa890320a255b53004d423f3e36c8",
+            "input_tokens": 3760,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "4a16c46a8ec5d633e180694eb7ebe1ed45be27b005aa2071e60828ed13f0acd3",
+            "output_tokens": 5627,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 3284,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "订单状态与客户等级的关系需要业务确认",
+            "库存变动类型与仓库类型的关系需要业务确认",
+            "采购单价与成交单价的计算方式需要确认",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "sales_orders.order_no",
+              "right": "order_items.order_no",
+              "reference": "reversed_direction",
+              "validation": "workbook_fail",
+              "orphan_count": 5
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 35.3,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 35191.388,
+            "input_sha256": "5fefa5205dfe1687d1eeb94befc87d85c8efa890320a255b53004d423f3e36c8",
+            "input_tokens": 3760,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "b9986b10febaa300e9cdf4bee7bc16a9b3092daf1fab63dc720d9715324f69af",
+            "output_tokens": 5453,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 3134,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "订单状态与客户等级的关系需要业务确认",
+            "库存变动类型与仓库类型的关系需要业务确认",
+            "采购订单的入库状态与商品上下架状态的关系需要业务确认",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.order_no",
+              "right": "order_items.order_no",
+              "reference": "reversed_direction",
+              "validation": "workbook_fail",
+              "orphan_count": 5
+            },
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 33.9,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 33812.78,
+            "input_sha256": "5fefa5205dfe1687d1eeb94befc87d85c8efa890320a255b53004d423f3e36c8",
+            "input_tokens": 3760,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "83247824371183d8de960e4f4b54611bc59c040c362a8825af18a68d7cf3d02b",
+            "output_tokens": 5456,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 3148,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "订单状态与客户等级的关系需要业务确认",
+            "库存变动类型与仓库类型的关系需要业务确认",
+            "采购订单的入库状态与商品上下架状态的关系需要业务确认",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.order_no",
+              "right": "order_items.order_no",
+              "reference": "reversed_direction",
+              "validation": "workbook_fail",
+              "orphan_count": 5
+            },
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 21.1,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 21006.893,
+            "input_sha256": "5fefa5205dfe1687d1eeb94befc87d85c8efa890320a255b53004d423f3e36c8",
+            "input_tokens": 3760,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "3484d1675ebe50f2ea9a3c52655412f54eef1cd02a86201cacb725f8ac1ccea3",
+            "output_tokens": 3575,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 1183,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2",
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "goods",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4",
+                "sheet_5"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "procurement",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "仓库域",
+              "parent_key": null,
+              "tables": [
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "库存流水是否也属于仓库域？",
+            "采购订单是否也属于销售域？",
+            "客户档案是否也属于客户域？"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 3
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 2,
+              "wrongly_together": 3,
+              "wrongly_apart": 1
+            },
+            "precision": 0.4,
+            "recall": 0.667,
+            "matches_reference": false,
+            "domains": [
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细",
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据",
+                  "库存流水"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "仓库域",
+                "tables": [
+                  "仓库信息"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细",
+                "客户档案"
+              ],
+              [
+                "商品主数据",
+                "库存流水"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ],
+              [
+                "仓库信息"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {
+            "relations": 2
+          }
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 22.8,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 22703.683,
+            "input_sha256": "5fefa5205dfe1687d1eeb94befc87d85c8efa890320a255b53004d423f3e36c8",
+            "input_tokens": 3760,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "b900f8f02e7224dd13de4c7099485fef29a983a08d20354fef5e8529b98dbbd9",
+            "output_tokens": 3575,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 1183,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2",
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "goods",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4",
+                "sheet_5"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "procurement",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "仓库域",
+              "parent_key": null,
+              "tables": [
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "库存流水是否也属于仓库域？",
+            "采购订单是否也属于销售域？",
+            "客户档案是否也属于客户域？"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 3
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 2,
+              "wrongly_together": 3,
+              "wrongly_apart": 1
+            },
+            "precision": 0.4,
+            "recall": 0.667,
+            "matches_reference": false,
+            "domains": [
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细",
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据",
+                  "库存流水"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "仓库域",
+                "tables": [
+                  "仓库信息"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细",
+                "客户档案"
+              ],
+              [
+                "商品主数据",
+                "库存流水"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ],
+              [
+                "仓库信息"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {
+            "relations": 2
+          }
+        },
+        {
+          "state": "failed",
+          "error_code": "SEMANTIC_VALIDATION_FAILED",
+          "failure_reason": "每张表必须有且只有一个主域: no field-level difference found",
+          "seconds": 21.6,
+          "business_context": false
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 28.7,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 28607.259,
+            "input_sha256": "5fefa5205dfe1687d1eeb94befc87d85c8efa890320a255b53004d423f3e36c8",
+            "input_tokens": 3760,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "fc4497d0c82eb7d7ac2b2aca5ab06e5a6f155c17a91b2ed62f7a18a5e1c0662d",
+            "output_tokens": 4356,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 2023,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "procurement",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "销售订单与客户的关系是否唯一（同一客户可能有多笔订单）",
+            "库存流水与仓库的关系是否准确（同一商品可能涉及多个仓库）"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 2
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 22.0,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 21920.924,
+            "input_sha256": "5fefa5205dfe1687d1eeb94befc87d85c8efa890320a255b53004d423f3e36c8",
+            "input_tokens": 3760,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "4259d43da79aee81b8bbcd882e6695d25e64fa7b53b387b4def66c17f6dd7898",
+            "output_tokens": 3575,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 1183,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2",
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "goods",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4",
+                "sheet_5"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "procurement",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "仓库域",
+              "parent_key": null,
+              "tables": [
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "库存流水是否也属于仓库域？",
+            "采购订单是否也属于销售域？",
+            "客户档案是否也属于客户域？"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 3
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 2,
+              "wrongly_together": 3,
+              "wrongly_apart": 1
+            },
+            "precision": 0.4,
+            "recall": 0.667,
+            "matches_reference": false,
+            "domains": [
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细",
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据",
+                  "库存流水"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "仓库域",
+                "tables": [
+                  "仓库信息"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细",
+                "客户档案"
+              ],
+              [
+                "商品主数据",
+                "库存流水"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ],
+              [
+                "仓库信息"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {
+            "relations": 2
+          }
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 31.5,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 31471.009,
+            "input_sha256": "5fefa5205dfe1687d1eeb94befc87d85c8efa890320a255b53004d423f3e36c8",
+            "input_tokens": 3760,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "b9986b10febaa300e9cdf4bee7bc16a9b3092daf1fab63dc720d9715324f69af",
+            "output_tokens": 5453,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 3134,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "订单状态与客户等级的关系需要业务确认",
+            "库存变动类型与仓库类型的关系需要业务确认",
+            "采购订单的入库状态与商品上下架状态的关系需要业务确认",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.order_no",
+              "right": "order_items.order_no",
+              "reference": "reversed_direction",
+              "validation": "workbook_fail",
+              "orphan_count": 5
+            },
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 27.2,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 27119.975,
+            "input_sha256": "5fefa5205dfe1687d1eeb94befc87d85c8efa890320a255b53004d423f3e36c8",
+            "input_tokens": 3760,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "dbfd369d6f3146275d27154f583966e39401a596ed8f29bd1ebe042ac3f9db22",
+            "output_tokens": 4244,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 1902,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "订单状态与客户等级的关联关系未明确",
+            "库存流水与商品主数据的关联是否覆盖所有商品",
+            "采购订单与商品主数据的关联是否覆盖所有商品",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "sales_orders.order_no",
+              "right": "order_items.order_no",
+              "reference": "reversed_direction",
+              "validation": "workbook_fail",
+              "orphan_count": 5
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.warehouse_id",
+              "right": "warehouses.warehouse_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 31.8,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 31736.475,
+            "input_sha256": "5fefa5205dfe1687d1eeb94befc87d85c8efa890320a255b53004d423f3e36c8",
+            "input_tokens": 3760,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "8782aafe38bfb207189a108d2c4999fe5b68e8869de9f9f6ce04cc5a280732bb",
+            "output_tokens": 4768,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 2376,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supplier",
+              "name": "供应商域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "订单状态与客户档案的关系未确认",
+            "库存流水与仓库信息的关系未确认",
+            "采购订单与商品主数据的关联未确认",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 2,
+              "wrongly_together": 0,
+              "wrongly_apart": 1
+            },
+            "precision": 1.0,
+            "recall": 0.667,
+            "matches_reference": false,
+            "domains": [
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "供应商域",
+                "tables": [
+                  "供应商档案"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "采购订单"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "供应商档案"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.order_no",
+              "right": "order_items.order_no",
+              "reference": "reversed_direction",
+              "validation": "workbook_fail",
+              "orphan_count": 5
+            },
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        }
+      ]
+    },
+    {
+      "input_kind": "excel",
+      "business_context": "这是一家户外用品零售企业的数据。请区分交易、客户、商品、库存仓储、采购供应等业务域。",
+      "summary": {
+        "runs": 6,
+        "complete": 5,
+        "failed": 1,
+        "failure_codes": {
+          "SEMANTIC_VALIDATION_FAILED": 1
+        },
+        "failure_reasons": {
+          "每张表必须有且只有一个主域: no field-level difference found": 1
+        },
+        "partition_matches_reference": 5,
+        "mean_pairwise_precision": 1.0,
+        "mean_pairwise_recall": 1.0,
+        "cluster_counts": {
+          "5 domains": 5
+        },
+        "distinct_partitions": 1,
+        "relations": {
+          "proposed": 20,
+          "by_reference": {
+            "matches_reference": 16,
+            "reversed_direction": 4
+          },
+          "by_evidence": {
+            "workbook_fail": 9,
+            "workbook_pass": 11
+          }
+        },
+        "concepts_per_run": 8,
+        "metrics_per_run": 8,
+        "runs_cut_by_limits": 5,
+        "cut_items": {
+          "relations": 11
+        },
+        "seconds": {
+          "mean": 21.1,
+          "max": 24.5
+        },
+        "completion_tokens": {
+          "mean": 3580.8,
+          "max": 3683
+        }
+      },
+      "runs": [
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 24.5,
+          "business_context": true,
+          "model": {
+            "elapsed_ms": 24451.302,
+            "input_sha256": "cb3eeed903edaaeb6c58167b41f4d62106c94fe89176fdb2286a55fa809c25d5",
+            "input_tokens": 3785,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "8a1ddea53e6ec56f79febcd454f199aa6293a2170dc0a17c78d6d168c61fa46a",
+            "output_tokens": 3172,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 508,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "transaction",
+              "name": "交易域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "库存仓储域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supply",
+              "name": "采购供应域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "库存流水与商品主数据之间的关联是否覆盖所有商品变动",
+            "采购订单与商品主数据之间的关联是否覆盖所有采购商品",
+            "销售订单与客户档案的关联是否覆盖所有客户"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 3
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "交易域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存仓储域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "采购供应域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {
+            "relations": 3
+          }
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 21.4,
+          "business_context": true,
+          "model": {
+            "elapsed_ms": 21316.09,
+            "input_sha256": "cb3eeed903edaaeb6c58167b41f4d62106c94fe89176fdb2286a55fa809c25d5",
+            "input_tokens": 3785,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "b5cff7735620383938e2f0bb5940e30675312aa49026588ccaf1c12fc5702581",
+            "output_tokens": 3683,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 761,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "transaction",
+              "name": "交易域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "库存仓储域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supply",
+              "name": "采购供应域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "销售订单中的客户编号是否与客户档案中的客户编号完全对应？是否需要业务确认？",
+            "订单明细中的商品编号是否与商品主数据中的商品编号完全对应？是否需要业务确认？",
+            "库存流水中的商品编号是否与商品主数据中的商品编号完全对应？是否需要业务确认？",
+            "… 4 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 7
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "交易域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存仓储域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "采购供应域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "sales_orders.order_no",
+              "right": "order_items.order_no",
+              "reference": "reversed_direction",
+              "validation": "workbook_fail",
+              "orphan_count": 5
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {
+            "relations": 2
+          }
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 22.7,
+          "business_context": true,
+          "model": {
+            "elapsed_ms": 22567.961,
+            "input_sha256": "cb3eeed903edaaeb6c58167b41f4d62106c94fe89176fdb2286a55fa809c25d5",
+            "input_tokens": 3785,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "b5cff7735620383938e2f0bb5940e30675312aa49026588ccaf1c12fc5702581",
+            "output_tokens": 3683,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 761,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "transaction",
+              "name": "交易域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "库存仓储域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supply",
+              "name": "采购供应域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "销售订单中的客户编号是否与客户档案中的客户编号完全对应？是否需要业务确认？",
+            "订单明细中的商品编号是否与商品主数据中的商品编号完全对应？是否需要业务确认？",
+            "库存流水中的商品编号是否与商品主数据中的商品编号完全对应？是否需要业务确认？",
+            "… 4 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 7
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "交易域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存仓储域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "采购供应域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "sales_orders.order_no",
+              "right": "order_items.order_no",
+              "reference": "reversed_direction",
+              "validation": "workbook_fail",
+              "orphan_count": 5
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {
+            "relations": 2
+          }
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 21.7,
+          "business_context": true,
+          "model": {
+            "elapsed_ms": 21583.341,
+            "input_sha256": "cb3eeed903edaaeb6c58167b41f4d62106c94fe89176fdb2286a55fa809c25d5",
+            "input_tokens": 3785,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "b5cff7735620383938e2f0bb5940e30675312aa49026588ccaf1c12fc5702581",
+            "output_tokens": 3683,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 761,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "transaction",
+              "name": "交易域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "库存仓储域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supply",
+              "name": "采购供应域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "销售订单中的客户编号是否与客户档案中的客户编号完全对应？是否需要业务确认？",
+            "订单明细中的商品编号是否与商品主数据中的商品编号完全对应？是否需要业务确认？",
+            "库存流水中的商品编号是否与商品主数据中的商品编号完全对应？是否需要业务确认？",
+            "… 4 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 7
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "交易域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存仓储域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "采购供应域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "sales_orders.order_no",
+              "right": "order_items.order_no",
+              "reference": "reversed_direction",
+              "validation": "workbook_fail",
+              "orphan_count": 5
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {
+            "relations": 2
+          }
+        },
+        {
+          "state": "failed",
+          "error_code": "SEMANTIC_VALIDATION_FAILED",
+          "failure_reason": "每张表必须有且只有一个主域: no field-level difference found",
+          "seconds": 14.6,
+          "business_context": true
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 21.7,
+          "business_context": true,
+          "model": {
+            "elapsed_ms": 21591.425,
+            "input_sha256": "cb3eeed903edaaeb6c58167b41f4d62106c94fe89176fdb2286a55fa809c25d5",
+            "input_tokens": 3785,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "b5cff7735620383938e2f0bb5940e30675312aa49026588ccaf1c12fc5702581",
+            "output_tokens": 3683,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 761,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 0,
+          "domains": [
+            {
+              "key": "transaction",
+              "name": "交易域",
+              "parent_key": null,
+              "tables": [
+                "sheet_1",
+                "sheet_2"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "sheet_3"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "sheet_4"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "库存仓储域",
+              "parent_key": null,
+              "tables": [
+                "sheet_5",
+                "sheet_6"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supply",
+              "name": "采购供应域",
+              "parent_key": null,
+              "tables": [
+                "sheet_7",
+                "sheet_8"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "销售订单中的客户编号是否与客户档案中的客户编号完全对应？是否需要业务确认？",
+            "订单明细中的商品编号是否与商品主数据中的商品编号完全对应？是否需要业务确认？",
+            "库存流水中的商品编号是否与商品主数据中的商品编号完全对应？是否需要业务确认？",
+            "… 4 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 7
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "交易域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "库存仓储域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "采购供应域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "workbook_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "sales_orders.order_no",
+              "right": "order_items.order_no",
+              "reference": "reversed_direction",
+              "validation": "workbook_fail",
+              "orphan_count": 5
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "workbook_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {
+            "relations": 2
+          }
+        }
+      ]
+    },
+    {
+      "input_kind": "mysql",
+      "business_context": "",
+      "summary": {
+        "runs": 8,
+        "complete": 7,
+        "failed": 1,
+        "failure_codes": {
+          "SEMANTIC_VALIDATION_FAILED": 1
+        },
+        "failure_reasons": {
+          "每张表必须有且只有一个主域: no field-level difference found": 1
+        },
+        "partition_matches_reference": 1,
+        "mean_pairwise_precision": 1.0,
+        "mean_pairwise_recall": 0.428,
+        "cluster_counts": {
+          "7 domains": 6,
+          "5 domains": 1
+        },
+        "distinct_partitions": 2,
+        "relations": {
+          "proposed": 20,
+          "by_reference": {
+            "matches_reference": 20
+          },
+          "by_evidence": {
+            "sampled_pass": 18,
+            "sampled_fail": 2
+          }
+        },
+        "concepts_per_run": 8,
+        "metrics_per_run": 8,
+        "runs_cut_by_limits": 0,
+        "cut_items": {},
+        "seconds": {
+          "mean": 24.75,
+          "max": 29.2
+        },
+        "completion_tokens": {
+          "mean": 3549.143,
+          "max": 3726
+        }
+      },
+      "runs": [
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 29.2,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 28724.472,
+            "input_sha256": "72734b52deec4127dfe43645c67e4fa69cf153687f1ac42c7485110d14010765",
+            "input_tokens": 5696,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "c6e73a254917c703515f64214b9f2e86c57a2f15ea2a4819ee0559280681227d",
+            "output_tokens": 3586,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 1073,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 20,
+          "domains": [
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "customers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "products"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supplier",
+              "name": "供应商域",
+              "parent_key": null,
+              "tables": [
+                "suppliers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "仓库域",
+              "parent_key": null,
+              "tables": [
+                "warehouses"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sales_orders",
+                "order_items"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "purchase_orders"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "inventory_moves"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "库存流水中的product_id和warehouse_id是否直接关联到products和warehouses表？",
+            "销售订单明细中的order_no是否完全对应销售订单？",
+            "采购订单中的product_id是否关联到products表？",
+            "… 2 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 2,
+            "metrics": 8,
+            "uncertainties": 5
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 1,
+              "wrongly_together": 0,
+              "wrongly_apart": 2
+            },
+            "precision": 1.0,
+            "recall": 0.333,
+            "matches_reference": false,
+            "domains": [
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "供应商域",
+                "tables": [
+                  "供应商档案"
+                ]
+              },
+              {
+                "name": "仓库域",
+                "tables": [
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "供应商档案"
+              ],
+              [
+                "仓库信息"
+              ],
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "采购订单"
+              ],
+              [
+                "库存流水"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 23.5,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 23163.527,
+            "input_sha256": "43077059a8d6fb9c22d277476ea9a19c774b126e74be9d56f6208ef493ab942b",
+            "input_tokens": 5696,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "10030dcd173014660c63715dcd9d7eb3731336e942e6280c26f6f31301b6703c",
+            "output_tokens": 3473,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 918,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 20,
+          "domains": [
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "customers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "products"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supplier",
+              "name": "供应商域",
+              "parent_key": null,
+              "tables": [
+                "suppliers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "仓库域",
+              "parent_key": null,
+              "tables": [
+                "warehouses"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sales_orders",
+                "order_items"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "purchase_orders"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "inventory_moves"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "库存流水中的product_id和warehouse_id是否直接关联到products和warehouses表？",
+            "销售订单明细中的order_no是否完全对应销售订单？",
+            "采购订单中的product_id是否关联到products表？",
+            "… 2 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 2,
+            "metrics": 8,
+            "uncertainties": 5
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 1,
+              "wrongly_together": 0,
+              "wrongly_apart": 2
+            },
+            "precision": 1.0,
+            "recall": 0.333,
+            "matches_reference": false,
+            "domains": [
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "供应商域",
+                "tables": [
+                  "供应商档案"
+                ]
+              },
+              {
+                "name": "仓库域",
+                "tables": [
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "供应商档案"
+              ],
+              [
+                "仓库信息"
+              ],
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "采购订单"
+              ],
+              [
+                "库存流水"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 24.1,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 23669.468,
+            "input_sha256": "9180aec916c2b6b4933339e2b774148ec1cc2f83b3526627b7fb09574b19f907",
+            "input_tokens": 5696,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "7e4f13625ef76ae8d731e85fb7f3afbad5b5a5595b1bebf2868f069cda32685b",
+            "output_tokens": 3535,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 973,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 20,
+          "domains": [
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "customers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "products"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supplier",
+              "name": "供应商域",
+              "parent_key": null,
+              "tables": [
+                "suppliers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "仓库域",
+              "parent_key": null,
+              "tables": [
+                "warehouses"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sales_orders",
+                "order_items"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "purchase_orders"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "inventory_moves"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "sales_orders.customer_id与customers.customer_id的关联是否为1对1？一个销售订单是否只能对应一个客户？",
+            "inventory_moves.product_id与products.product_id的关联是否为1对1？一个库存变动是否只能涉及一个商品？",
+            "inventory_moves.warehouse_id与warehouses.warehouse_id的关联是否为1对1？一个库存变动是否只能涉及一个仓库？",
+            "… 2 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 2,
+            "metrics": 8,
+            "uncertainties": 5
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 1,
+              "wrongly_together": 0,
+              "wrongly_apart": 2
+            },
+            "precision": 1.0,
+            "recall": 0.333,
+            "matches_reference": false,
+            "domains": [
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "供应商域",
+                "tables": [
+                  "供应商档案"
+                ]
+              },
+              {
+                "name": "仓库域",
+                "tables": [
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "供应商档案"
+              ],
+              [
+                "仓库信息"
+              ],
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "采购订单"
+              ],
+              [
+                "库存流水"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 22.4,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 22064.84,
+            "input_sha256": "49b188d1ee3735f5abc554eaba970cfb6b81e2652a0f4baaface33289c557fc6",
+            "input_tokens": 5696,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "4a2328fc95c7ae0273d7182958fb082199725a74413f17d84af929a38e39d2c1",
+            "output_tokens": 3347,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 830,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 20,
+          "domains": [
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "customers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "products"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supplier",
+              "name": "供应商域",
+              "parent_key": null,
+              "tables": [
+                "suppliers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "仓库域",
+              "parent_key": null,
+              "tables": [
+                "warehouses"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sales_orders",
+                "order_items"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "purchase_orders"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "inventory_moves"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "inventory_moves表中的product_id和warehouse_id是否严格关联products表和warehouses表的外键关系，catalog中未明确声明",
+            "sales_orders表中的customer_id是否严格关联customers表的外键关系，catalog中未明确声明",
+            "order_items表中的product_id是否严格关联products表的外键关系，catalog中未明确声明",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 2,
+            "metrics": 8,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 1,
+              "wrongly_together": 0,
+              "wrongly_apart": 2
+            },
+            "precision": 1.0,
+            "recall": 0.333,
+            "matches_reference": false,
+            "domains": [
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "供应商域",
+                "tables": [
+                  "供应商档案"
+                ]
+              },
+              {
+                "name": "仓库域",
+                "tables": [
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "供应商档案"
+              ],
+              [
+                "仓库信息"
+              ],
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "采购订单"
+              ],
+              [
+                "库存流水"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 25.0,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 24607.704,
+            "input_sha256": "32da1c1863166e60889e6aeb7ae99d990b980d607ffb073aa6a94ddb7c930f84",
+            "input_tokens": 5696,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "a83e12f8573f82801e29f24a391e1c023f5ac5e163a3877a4770a4812cf238e1",
+            "output_tokens": 3726,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 1066,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 24,
+          "domains": [
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "customers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "products"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supplier",
+              "name": "供应商域",
+              "parent_key": null,
+              "tables": [
+                "suppliers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "仓库域",
+              "parent_key": null,
+              "tables": [
+                "warehouses"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sales_orders",
+                "order_items"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "purchase_orders"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "inventory_moves"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "inventory_moves.product_id和warehouse_id的关联是否覆盖所有变动记录需要确认",
+            "sales_orders.customer_id与customers.customer_id的关联是否唯一需要确认",
+            "purchase_orders.product_id与products.product_id的关联是否覆盖所有采购记录需要确认",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 1,
+              "wrongly_together": 0,
+              "wrongly_apart": 2
+            },
+            "precision": 1.0,
+            "recall": 0.333,
+            "matches_reference": false,
+            "domains": [
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "供应商域",
+                "tables": [
+                  "供应商档案"
+                ]
+              },
+              {
+                "name": "仓库域",
+                "tables": [
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "供应商档案"
+              ],
+              [
+                "仓库信息"
+              ],
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "采购订单"
+              ],
+              [
+                "库存流水"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "sampled_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 24.5,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 24109.689,
+            "input_sha256": "3ec1c0a5ee3098a9373068cb50de632d6c39b30ba5540360e9c3f357262cc6f2",
+            "input_tokens": 5696,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "af2927a5fbe4080453c1f9670d9568b21e6ffdae02e1196cad16bb90f9ba7c02",
+            "output_tokens": 3644,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 1097,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 24,
+          "domains": [
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "customers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "products"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "purchase_orders",
+                "suppliers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sales_orders",
+                "order_items"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "inventory_moves",
+                "warehouses"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "库存变动中的move_type是否代表业务实体？",
+            "销售订单的收货城市ship_city与客户所属城市city是否一致？",
+            "采购订单的入库状态inbound_status是否影响库存？"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 3
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ],
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "sampled_fail",
+              "orphan_count": 1
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "failed",
+          "error_code": "SEMANTIC_VALIDATION_FAILED",
+          "failure_reason": "每张表必须有且只有一个主域: no field-level difference found",
+          "seconds": 25.3,
+          "business_context": false
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 24.0,
+          "business_context": false,
+          "model": {
+            "elapsed_ms": 23519.305,
+            "input_sha256": "e765de996b22c1e47e5ccabf93c71447738dbfd22ea118cdd30005c3e1c49bb7",
+            "input_tokens": 5696,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "f6161a85aa2ca495d7f432246825bfeb509f4972fd39f74a69b59a8502039337",
+            "output_tokens": 3533,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 790,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 24,
+          "domains": [
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "customers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "products"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "supplier",
+              "name": "供应商域",
+              "parent_key": null,
+              "tables": [
+                "suppliers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "warehouse",
+              "name": "仓库域",
+              "parent_key": null,
+              "tables": [
+                "warehouses"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "sales",
+              "name": "销售域",
+              "parent_key": null,
+              "tables": [
+                "sales_orders",
+                "order_items"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "purchase",
+              "name": "采购域",
+              "parent_key": null,
+              "tables": [
+                "purchase_orders"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存域",
+              "parent_key": null,
+              "tables": [
+                "inventory_moves"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "库存流水中的move_type字段是否代表业务含义？",
+            "订单明细中的deal_price是否为成交单价？",
+            "采购订单中的inbound_status是否为入库状态？",
+            "… 2 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 5
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 1,
+              "wrongly_together": 0,
+              "wrongly_apart": 2
+            },
+            "precision": 1.0,
+            "recall": 0.333,
+            "matches_reference": false,
+            "domains": [
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "供应商域",
+                "tables": [
+                  "供应商档案"
+                ]
+              },
+              {
+                "name": "仓库域",
+                "tables": [
+                  "仓库信息"
+                ]
+              },
+              {
+                "name": "销售域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "采购域",
+                "tables": [
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "库存域",
+                "tables": [
+                  "库存流水"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "供应商档案"
+              ],
+              [
+                "仓库信息"
+              ],
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "采购订单"
+              ],
+              [
+                "库存流水"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.warehouse_id",
+              "right": "warehouses.warehouse_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        }
+      ]
+    },
+    {
+      "input_kind": "mysql",
+      "business_context": "这是一家户外用品零售企业的数据。请区分交易、客户、商品、库存仓储、采购供应等业务域。",
+      "summary": {
+        "runs": 4,
+        "complete": 3,
+        "failed": 1,
+        "failure_codes": {
+          "SEMANTIC_VALIDATION_FAILED": 1
+        },
+        "failure_reasons": {
+          "每张表至少需要一个有依据的概念候选: no field-level difference found": 1
+        },
+        "partition_matches_reference": 3,
+        "mean_pairwise_precision": 1.0,
+        "mean_pairwise_recall": 1.0,
+        "cluster_counts": {
+          "5 domains": 3
+        },
+        "distinct_partitions": 1,
+        "relations": {
+          "proposed": 12,
+          "by_reference": {
+            "matches_reference": 12
+          },
+          "by_evidence": {
+            "sampled_pass": 10,
+            "sampled_fail": 2
+          }
+        },
+        "concepts_per_run": 8,
+        "metrics_per_run": 10,
+        "runs_cut_by_limits": 1,
+        "cut_items": {
+          "relations": 3
+        },
+        "seconds": {
+          "mean": 25.7,
+          "max": 31.9
+        },
+        "completion_tokens": {
+          "mean": 3637,
+          "max": 3916
+        }
+      },
+      "runs": [
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 31.9,
+          "business_context": true,
+          "model": {
+            "elapsed_ms": 31491.471,
+            "input_sha256": "0667ace345403b8ce83c658f764d83af3994d59e7f801e609f01e35a6d4b0825",
+            "input_tokens": 5721,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "0e97801c161371b55ab2ac46370ad9ee7733fc2a721d8ed23d456c33c19c8887",
+            "output_tokens": 3916,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 611,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 24,
+          "domains": [
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "customers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "products"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "transaction",
+              "name": "交易域",
+              "parent_key": null,
+              "tables": [
+                "sales_orders",
+                "order_items"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "procurement",
+              "name": "采购供应域",
+              "parent_key": null,
+              "tables": [
+                "purchase_orders",
+                "suppliers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存仓储域",
+              "parent_key": null,
+              "tables": [
+                "inventory_moves",
+                "warehouses"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "库存变动 move_type 包含多种类型（如采购入库、销售出库等），具体业务含义需人工确认",
+            "inbound_status 包含多种入库状态（如待入库、部分入库等），具体业务含义需人工确认",
+            "order_status 包含多种订单状态（如待支付、已完成等），具体业务含义需人工确认",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 15,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "交易域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "采购供应域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "库存仓储域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "inventory_moves.warehouse_id",
+              "right": "warehouses.warehouse_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 23.5,
+          "business_context": true,
+          "model": {
+            "elapsed_ms": 23135.053,
+            "input_sha256": "1a4b1bc0860a4fe922ed674ecf41858f1f1c37e2335f705d2e28d601826f923d",
+            "input_tokens": 5721,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "0f46ccadf962668fc1c9ff2ad80110fc82dfcd188cb113584a9ed0b661bf6425",
+            "output_tokens": 3413,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 959,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 24,
+          "domains": [
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "customers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "products"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "transaction",
+              "name": "交易域",
+              "parent_key": null,
+              "tables": [
+                "sales_orders",
+                "order_items"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "procurement",
+              "name": "采购供应域",
+              "parent_key": null,
+              "tables": [
+                "purchase_orders",
+                "suppliers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存仓储域",
+              "parent_key": null,
+              "tables": [
+                "inventory_moves",
+                "warehouses"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "库存变动类型包含退货入库、调拨等，具体业务含义需确认",
+            "销售订单的支付方式是否影响交易状态，需业务确认",
+            "采购订单的入库状态是否影响库存管理，需业务确认",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 7,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "交易域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "采购供应域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "库存仓储域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "sampled_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {}
+        },
+        {
+          "state": "failed",
+          "error_code": "SEMANTIC_VALIDATION_FAILED",
+          "failure_reason": "每张表至少需要一个有依据的概念候选: no field-level difference found",
+          "seconds": 23.3,
+          "business_context": true
+        },
+        {
+          "state": "complete",
+          "error_code": null,
+          "failure_reason": null,
+          "seconds": 24.1,
+          "business_context": true,
+          "model": {
+            "elapsed_ms": 23685.598,
+            "input_sha256": "e770c2871ea0ec5f93341d2f4e0b92d3ef7eaeb31f50c864885c3ca6e4880f94",
+            "input_tokens": 5721,
+            "model_calls": 1,
+            "model_id": "MiniCPM5-2B",
+            "output_sha256": "126b88ff094db60a3a73d3710feea8265cd361c9e1f070a44405ba6e3094fe38",
+            "output_tokens": 3582,
+            "prompt_version": "business-domain-discovery/2",
+            "provider": "openai_chat_completions",
+            "raw_rows_sent": false,
+            "reasoning_tokens": 804,
+            "served_model": "MiniCPM5-2B-0822",
+            "temperature": 0.0
+          },
+          "sql_calls": 24,
+          "domains": [
+            {
+              "key": "customer",
+              "name": "客户域",
+              "parent_key": null,
+              "tables": [
+                "customers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "product",
+              "name": "商品域",
+              "parent_key": null,
+              "tables": [
+                "products"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "transaction",
+              "name": "交易域",
+              "parent_key": null,
+              "tables": [
+                "sales_orders",
+                "order_items"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "procurement",
+              "name": "采购供应域",
+              "parent_key": null,
+              "tables": [
+                "purchase_orders",
+                "suppliers"
+              ],
+              "confidence": 0.9
+            },
+            {
+              "key": "inventory",
+              "name": "库存仓储域",
+              "parent_key": null,
+              "tables": [
+                "inventory_moves",
+                "warehouses"
+              ],
+              "confidence": 0.9
+            }
+          ],
+          "uncertainties": [
+            "库存变动是否影响销售订单的出库？需要业务确认",
+            "采购订单的入库状态是否影响库存？需要业务确认",
+            "销售订单的支付方式是否影响库存？需要业务确认",
+            "… 1 more"
+          ],
+          "counts": {
+            "concepts": 8,
+            "relations": 4,
+            "metrics": 8,
+            "uncertainties": 4
+          },
+          "partition": {
+            "pairwise": {
+              "correctly_together": 3,
+              "wrongly_together": 0,
+              "wrongly_apart": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "matches_reference": true,
+            "domains": [
+              {
+                "name": "客户域",
+                "tables": [
+                  "客户档案"
+                ]
+              },
+              {
+                "name": "商品域",
+                "tables": [
+                  "商品主数据"
+                ]
+              },
+              {
+                "name": "交易域",
+                "tables": [
+                  "销售订单",
+                  "订单明细"
+                ]
+              },
+              {
+                "name": "采购供应域",
+                "tables": [
+                  "供应商档案",
+                  "采购订单"
+                ]
+              },
+              {
+                "name": "库存仓储域",
+                "tables": [
+                  "库存流水",
+                  "仓库信息"
+                ]
+              }
+            ],
+            "clusters": [
+              [
+                "客户档案"
+              ],
+              [
+                "商品主数据"
+              ],
+              [
+                "销售订单",
+                "订单明细"
+              ],
+              [
+                "供应商档案",
+                "采购订单"
+              ],
+              [
+                "库存流水",
+                "仓库信息"
+              ]
+            ]
+          },
+          "relations": [
+            {
+              "left": "sales_orders.customer_id",
+              "right": "customers.customer_id",
+              "reference": "matches_reference",
+              "validation": "sampled_fail",
+              "orphan_count": 1
+            },
+            {
+              "left": "order_items.order_no",
+              "right": "sales_orders.order_no",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "order_items.product_id",
+              "right": "products.product_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            },
+            {
+              "left": "purchase_orders.supplier_id",
+              "right": "suppliers.supplier_id",
+              "reference": "matches_reference",
+              "validation": "sampled_pass",
+              "orphan_count": 0
+            }
+          ],
+          "model_overflow": {
+            "relations": 3
+          }
+        }
+      ]
+    }
+  ],
+  "candidate_only": true,
+  "active_release": null,
+  "online_rollout_percent": 0,
+  "limitations": [
+    "Synthetic data with obvious table and header names; says nothing about real business schemas.",
+    "A few runs per mode at temperature 0; thinking models are not deterministic across identical requests.",
+    "Pairwise agreement measures the grouping only, not domain names, definitions or concept quality.",
+    "Fixture responses in the automated tests are separate evidence and are not counted here."
+  ],
+  "served_models": [
+    "MiniCPM5-2B-0822"
+  ],
+  "detail": "compacted: per-run concept and metric lists omitted (the summaries count them); uncertainties cut to three"
+}

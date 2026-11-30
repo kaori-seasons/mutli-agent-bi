@@ -49,6 +49,8 @@ export default function ReviewDesk({ onSignOut }: { onSignOut?: () => void } = {
   useEffect(() => { void action(async () => {
     const c: Config = await api('discovery/config');
     setConfig(c); setSource(c.sources[0]?.source_id || ''); await refresh();
+    const requested = new URLSearchParams(window.location.search).get('change');
+    if (requested && /^[0-9a-f]{32}$/.test(requested)) setChange(await api('changesets/' + requested));
   }); }, []);
   const chooseRun = async (id: string) => {
     setRun(await api('discovery/runs/' + id)); setSelected([]); setEdits('{}'); setReason('');
@@ -65,7 +67,7 @@ export default function ReviewDesk({ onSignOut }: { onSignOut?: () => void } = {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div><p className="text-sm font-medium text-indigo-700">数据治理 / 本体管理</p><h1 className="mt-1 text-3xl font-semibold">候选与审核</h1>
           <p className="mt-2 max-w-3xl text-sm text-slate-600">采集结果仅进入候选区。人工核验后移交变更，由另一位管理员审核并显式发布为参考知识；自动采集不生成可执行 SQL。</p></div>
-        <nav aria-label="管理导航" className="flex gap-3"><Link className={button} href="/">返回分析</Link>{onSignOut && <button className={button} onClick={onSignOut}>退出登录</button>}</nav>
+        <nav aria-label="管理导航" className="flex flex-wrap gap-3"><Link className={button} href="/ontology-discover">LLM 本体发现</Link><Link className={button} href="/">返回分析</Link>{onSignOut && <button className={button} onClick={onSignOut}>退出登录</button>}</nav>
       </header>
       <div className="rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm">
         当前发布：<span className="break-all font-mono">{active.release_id || '尚未发布'}</span> · 代次 {active.generation}
